@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: db #both ExpenseServiceImplDb and ExpenseServiceImpl implement ExpenseService class but profile is
+           #used to specify which one to consider whether ExpenseServiceImplDb or ExpenseServiceImpl. here
+           # we mentioned to use ExpenseServiceImplDb as it specified as profile("db")
+  datasource:
+    #url: jdbc:h2:mem:testdb # FOR TEMPORARY STORAGE UNLESS APPLICATION CLOSED
+    #url: jdbc:h2:mem:expensedb; #DB_CLOSE_DELAY=-1 #db_close_delay allows to keep the data in memory until the application stops
+                                              # and database doesn't shutdown immediately after last connection is closed.
+    url: jdbc:postgresql://ep-tiny-feather-ah7f16oh-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require  # for neon database
+    #driver-class-name: org.h2.Driver # for H2 database
+    driver-class-name: org.postgresql.Driver # for neon database
+    username: neondb_owner  # username is sa for H2 database
+    password: npg_jx0iguIOsXK7  # password is empty for H2 database
+    platform: h2
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    #database-platform: org.hibernate.dialect.H2Dialect # dialect is a way for hibernate to translate its
+                                                     #SQL ito a format specific to the database in use.
+
+    database-platform: org.hibernate.dialect.PostgreSQLDialect # for neon database
