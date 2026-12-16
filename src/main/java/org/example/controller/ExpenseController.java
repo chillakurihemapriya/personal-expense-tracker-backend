@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 //import static com.sun.org.apache.xalan.internal.lib.ExsltSets.distinct;
 
+@CrossOrigin(origins = "*")
 @RestController
 public class ExpenseController {
 

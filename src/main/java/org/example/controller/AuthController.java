@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import static org.springframework.http.ResponseEntity.badRequest;
 import static org.springframework.http.ResponseEntity.ok;
 
+@CrossOrigin(origins = "*")
 @RestController
 public class AuthController {
 
