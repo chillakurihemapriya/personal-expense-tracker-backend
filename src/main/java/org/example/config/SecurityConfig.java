@@ -23,7 +23,7 @@ public class SecurityConfig {
         this.jwtAuthFilter = jwtAuthFilter;
     }
 
-    @Bean
+    @Bean // marks a method so that returned  object is treated as bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
